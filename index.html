@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital town hall demo</title>
+<meta name="claude:search" content="A clickable concept demo of a digital town hall for a made-up town. Visitors ask an assistant questions, book an appointment, try a sample video call, then switch to the staff and admin views to approve pages and answer missed questions. Brick red and white, with a drawn town hall. Also a municipal chatbot or resident help desk prototype.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--brick:light-dark(#9c3027,#6f211b);--bg:light-dark(#fff,#1b1412);--soft:light-dark(#f6eeeb,#2a1f1c);--ink:light-dark(#2a1512,#f7ece9);--mut:light-dark(#6b514c,#c9b0aa);--line:light-dark(#d9c6c1,#5a433e);--sky:light-dark(#c9e7f4,#21485a);--act:light-dark(#9c3027,#ffb3a8);--on:light-dark(#fff,#3a0f0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Besley,Georgia,serif;line-height:1.1;margin:0;font-weight:600;text-wrap:balance}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:20px}p{margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:9px 14px;max-width:100%}
+input,select,textarea{width:100%;border-color:var(--mut)}button{cursor:pointer}button.go{background:var(--act);color:var(--on);border-color:var(--act);font-weight:700}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}label{display:grid;gap:4px;font-weight:600}.mut{color:var(--mut)}small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.flag{background:var(--ink);color:var(--bg);padding:9px max(5vw,16px);font-size:14px;text-align:center}
+.top{background:var(--brick);color:#fff;padding:26px max(5vw,16px) 0}.top>div{max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:24px;align-items:end}
+.top h1{font-size:clamp(32px,4.6vw,50px)}.top p{margin-top:10px;max-width:56ch}.top svg{display:block;width:100%}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}.views button{border-color:#ffffff88;border-bottom:0;border-radius:8px 8px 0 0;background:none;color:#fff;font-weight:600}.views button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.views button:focus-visible{outline-color:#fff}
+@media(max-width:700px){.top>div{grid-template-columns:minmax(0,1fr)}.top svg{display:none}.views button{padding:9px 11px}}
+</style>
+<p class="flag"><b>Concept demo.</b> Fernmoor is a made-up town. This isn't a real government site, and nothing you type leaves this page.</p>
+<header class="top"><div>
+  <div><h1>Fernmoor digital town hall</h1><p>Ask a question and get an answer from an approved town page. If there isn't one, book time with a person.</p>
+    <div class="views" role="group" aria-label="View the demo as"><button data-v="resident" aria-pressed="true">Resident</button><button data-v="staff" aria-pressed="false">Employee</button><button data-v="admin" aria-pressed="false">Admin</button></div></div>
+  <svg viewBox="0 0 330 200" aria-hidden="true"><circle cx="270" cy="52" r="26" fill="#ffd9c9"/><path d="M0 200V150Q50 118 104 146T230 138T330 150V200Z" fill="#7d241d"/><path d="M165 4V22" stroke="#fff" stroke-width="3"/><path d="M150 52L165 20L180 52Z" fill="#c9e7f4"/><rect x="149" y="52" width="32" height="42" fill="#fff"/><rect x="170" y="52" width="11" height="42" fill="#ead9d4"/><circle cx="163" cy="70" r="9" fill="#2a1512"/><path d="M163 64V70L167 73" stroke="#fff" stroke-width="2" fill="none"/><path d="M75 116L165 84L255 116Z" fill="#c9e7f4"/><rect x="84" y="116" width="162" height="84" fill="#fff"/><rect x="214" y="116" width="32" height="84" fill="#ead9d4"/><g fill="#2a1512"><rect x="98" y="132" width="17" height="30"/><rect x="126" y="132" width="17" height="30"/><rect x="188" y="132" width="17" height="30"/><rect x="221" y="132" width="17" height="30"/><path d="M153 200V152Q165 136 177 152V200Z"/></g></svg>
+</div></header>
+<style>
+#app{padding-top:26px}.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden}.hd{display:flex;gap:10px;align-items:center;padding:12px 16px;background:var(--sky)}.hd svg{width:42px;flex:none}.hd p{line-height:1.3}
+#log{height:400px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;padding:10px 14px;border-radius:12px;background:var(--soft);overflow-wrap:anywhere;display:grid;gap:8px}.m.me{align-self:flex-end;background:var(--act);color:var(--on)}
+.src{border-top:1px solid var(--line);padding-top:7px;font-size:14px}.src button{min-height:32px;padding:0;border:0;background:none;color:var(--act);text-decoration:underline;text-align:left}
+#ask{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}#ask input{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.side{display:grid;gap:14px}form.f{display:grid;gap:12px}.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.times button{padding:6px}.times [aria-pressed=true]{background:var(--act);color:var(--on)}
+.done{background:var(--sky);border-radius:12px;padding:16px;display:grid;gap:10px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:26px}.figs b{display:block;font:600 40px/1 Besley,Georgia,serif;color:var(--act)}
+ul.list{list-style:none;margin:10px 0 0;padding:0}.list li{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}.list .r{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;flex:none;font-weight:400}.sw input{width:22px;height:22px;min-height:0;accent-color:var(--act)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));padding:20px}dialog::backdrop{background:#000a}dialog>div{display:grid;gap:14px}
+.call{display:grid;grid-template-columns:1fr 1fr;gap:10px}.call div{aspect-ratio:4/3;border-radius:10px;background:var(--brick);color:#fff;display:grid;place-content:center;text-align:center;gap:4px}.call div+div{background:var(--soft);color:var(--ink)}.call b{font-size:30px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.figs{gap:10px}.figs b{font-size:32px}#log{height:360px}}
+</style>
+<main class="band" id="app">
+  <section id="chatView" class="cols">
+    <div class="panel"><div class="hd"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><circle cx="8" cy="19" r="3.4" fill="#6b3f2c"/><circle cx="40" cy="19" r="3.4" fill="#6b3f2c"/><ellipse cx="24" cy="25" rx="17" ry="16" fill="#8a5439"/><ellipse cx="24" cy="31" rx="11" ry="8" fill="#f3dcc9"/><circle cx="17" cy="21" r="2.4" fill="#2a1512"/><circle cx="31" cy="21" r="2.4" fill="#2a1512"/><ellipse cx="24" cy="27" rx="3.6" ry="2.5" fill="#2a1512"/><path d="M15 29L4 27M15 32L4 33M33 29L44 27M33 32L44 33" stroke="#2a1512"/><path d="M19 32Q24 36 29 32" stroke="#2a1512" stroke-width="1.6" fill="none"/></svg><p><b>Otis the otter</b><br><small id="scope"></small></p></div>
+      <div id="log" role="log" aria-label="Conversation" tabindex="0"></div>
+      <form id="ask"><input id="q" aria-label="Your question" placeholder="Ask a question" maxlength="300" autocomplete="off"><button class="go">Ask</button></form></div>
+    <div class="side"><h2>Try asking</h2><div class="chips" id="chips"></div><div id="book"></div></div>
+  </section>
+  <section id="adminView" hidden></section>
+</main>
+<style>
+.how{background:var(--sky)}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:20px;padding:0;list-style:none}.steps b{display:block;font-size:18px;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}.two ul{padding-left:20px;margin:10px 0 0;display:grid;gap:6px}
+footer.band{background:var(--brick);color:#fff}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how"><h2>How the real one would work</h2><ol class="steps">
+  <li><b>Staff approve pages</b>The assistant can only use pages the town has checked.</li><li><b>A local AI answers</b>The model runs on the town's own hardware, not an outside AI service.</li><li><b>Every answer shows its source</b>People can read the page for themselves.</li><li><b>A person takes over</b>With no approved page, it offers a booking and doesn't guess.</li></ol></section>
+<section class="band two"><div><h2>Real in this demo</h2><ul><li>Answers come only from the approved pages in the Admin view</li><li>Turn a page off and the assistant stops using it</li><li>Answer a missed question and it knows it next time</li><li>Employee documents never show up for residents</li></ul></div>
+<div><h2>Simulated</h2><ul><li>Otis matches keywords here. The real version would use an AI model, so it would understand more and need careful testing</li><li>Bookings and calls go nowhere, and your camera stays off</li><li>Every fee, date and rule is invented</li><li>Reloading the page clears everything</li></ul></div></section>
+<footer class="band"><p>A proof of concept for a self-hosted town help desk. Not affiliated with any town.</p></footer>
+<dialog id="dlg" aria-labelledby="dt"><div id="dc"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P=(id,t,d,x,k,staff)=>({id,t,d,x,k,staff:!!staff,on:true});
+const S={view:'resident',log:{resident:[],staff:[]},asked:0,answered:0,missed:[{id:1,q:'Can I keep chickens in my yard?',by:'resident'}],books:[],n:10,pages:[
+P('trash','Trash and recycling','Public Works','Trash is collected every week on your street\'s regular day. Recycling goes out every other week. Put bins at the curb by 7 a.m. After a Monday holiday, collection runs one day late all week.','trash garbage recycling recycle bin pickup collection rubbish'),
+P('bulk','Mattresses and large items','Public Works','Book a large-item pickup at least 3 days ahead. Each item needs a $25 sticker, sold at the Public Works counter.','mattress couch sofa furniture bulk large sticker appliance fridge'),
+P('dog','Dog licenses','Town Clerk','Every dog over 6 months needs a license each year. Bring proof of a current rabies vaccination. It costs $15, or $10 if the dog is spayed or neutered.','dog license puppy pet rabies'),
+P('permit','Building permits','Building Department','You need a permit for decks, sheds over 200 square feet, additions, roofing and structural work. Apply with a sketch and a contractor\'s details. Review usually takes 10 business days.','permit deck shed build building addition roof fence renovation construction'),
+P('birth','Birth and marriage certificates','Town Clerk','Request a certified copy in person or by mail with photo ID. Copies cost $12 each and are usually ready the same day.','birth marriage death certificate certified copy record'),
+P('tax','Property tax bills','Tax Collector','Bills are due four times a year: August 1, November 1, February 1 and May 1. Pay online, by mail or at the counter.','tax taxes property bill due pay payment'),
+P('hours','Town hall hours','Town Hall','Open Monday to Thursday 8:30 a.m. to 4:30 p.m., and Friday until noon. Closed on state holidays.','hours open close closed time address counter'),
+P('pothole','Potholes and streetlights','Public Works','Report the street and nearest house number. Crews check potholes within 2 working days. For a streetlight, include the number on the pole.','pothole road streetlight light street report broken'),
+P('park','Reserving a park or field','Recreation','Residents can reserve the pavilion or a field up to 90 days ahead. The pavilion costs $40 for half a day.','park field pavilion reserve party rent playground'),
+P('pw','Resetting your password','IT','Use the reset link on the staff sign-in page. If your phone number has changed, call the IT desk so they can check who you are first.','password reset login locked account sign',1),
+P('leave','Requesting time off','Human Resources','Send your request to your department head at least 2 weeks ahead. Enter approved days on your timesheet the same week.','vacation leave time off holiday sick request timesheet',1),
+P('buy','Purchasing rules','Finance','Under $1,000, your department head can approve it. From $1,000 to $10,000, get three quotes. Above that, talk to Finance before contacting vendors.','purchase buy buying order quote vendor invoice spend',1)]};
+const CH={resident:['When is trash pickup after a holiday?','Do I need a permit for a deck?','How do I license my dog?','How do I reset my staff password?','Can I keep chickens in my yard?'],staff:['How do I reset my password?','How many quotes do I need to buy a printer?','How do I request vacation?','When are tax bills due?']};
+const D=['Town Clerk','Building Department','Public Works','Tax Collector','Recreation'],T=['9:00','10:30','11:00','1:30','2:15','3:30'];
+const stop=new Set('the a an i my me do does is are can to for in on of and or how what when where need get it you we our with after before many keep'.split(' '));
+const stem=w=>w.replace(/(ies)$/,'y').replace(/(ing|ed|es|s)$/,''),words=s=>(s.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>!stop.has(w)&&w.length>1).map(stem);
+function find(q,who){const w=[...new Set(words(q))];let best=null,top=1.9;for(const p of S.pages){if(!p.on||(p.staff&&who!=='staff'))continue;const k=new Set(words(p.k)),t=new Set(words(p.t+' '+p.x));let n=0;for(const x of w)n+=k.has(x)?2:t.has(x)?.4:0;if(p.need)n=w.filter(x=>k.has(x)).length>=p.need?n+3:0;if(n>top){top=n;best=p}}return best}
+function answer(q){const who=S.view,L=S.log[who];L.push({me:1,x:q});
+ if(/\b(911|emergency|on fire|house fire|heart attack|gas leak|smell gas|bleeding|break-?in)\b/i.test(q)){L.push({x:'If this is an emergency, call 911 now. I can\'t send help from here.'});return chat()}
+ S.asked++;const p=find(q,who);if(p){S.answered++;L.push({x:p.x,src:p.id})}else{if(!S.missed.some(m=>m.q.toLowerCase()===q.toLowerCase()&&m.by===who))S.missed.push({id:S.n++,q,by:who});L.push({x:'I don\'t have an approved page about that, so I won\'t guess. '+(who==='staff'?'I\'ve added it to the list for the admins.':'I\'ve passed the question to staff. You can also book time with a person.'),hand:who==='resident'})}chat()}
+function chat(){const L=S.log[S.view];$('scope').textContent=S.view==='staff'?'Uses public pages and employee documents':'Uses approved public pages only';
+ $('log').innerHTML=[{x:S.view==='staff'?'Hi! Ask about staff procedures or anything on the public pages.':'Hi! Ask me about trash, permits, licenses, taxes and more.'},...L].map(m=>{const p=m.src&&S.pages.find(p=>p.id===m.src);return`<div class="m${m.me?' me':''}"><span>${esc(m.x)}</span>${p?`<div class="src">Source: <button data-src="${p.id}">${esc(p.t)}, ${esc(p.d)}</button></div>`:''}${m.hand?'<button class="go" data-hand>Book a person</button>':''}</div>`}).join('');
+ $('log').scrollTop=1e6;$('chips').innerHTML=CH[S.view].map(c=>`<button data-q="${esc(c)}">${esc(c)}</button>`).join('');book()}
+let slot='10:30';
+const days=()=>{const o=[],d=new Date;while(o.length<5){d.setDate(d.getDate()+1);if(d.getDay()%6)o.push(d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}return o};
+function book(){const b=S.books[S.books.length-1];if(S.view==='staff'){$('book').innerHTML='<h3>Kept separate</h3><p class="mut">Employees get extra documents here. Ask the same thing in the Resident view and Otis won\'t find them.</p>';return}
+ $('book').innerHTML=b?`<div class="done" role="status"><h3>Booked (demo)</h3><p>${esc(b.dept)}<br>${esc(b.day)} at ${b.time}<br>${esc(b.how)}</p>${b.how==='Video call'?'<button class="go" data-call>Preview the video call</button>':''}<button data-again>Book another</button></div>`:
+ `<form class="f" id="bf"><h3>Book a person</h3><label>Department<select id="bd">${D.map(d=>`<option>${d}`).join('')}</select></label><label>How<select id="bh"><option>Video call<option>Phone call<option>In person</select></label><label>Day<select id="by">${days().map(d=>`<option>${d}`).join('')}</select></label><div class="times" role="group" aria-label="Time">${T.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===slot}">${t}</button>`).join('')}</div><button class="go">Book it</button></form>`}
+function admin(){const pct=S.asked?Math.round(100*S.answered/S.asked)+'%':'–';
+ $('adminView').innerHTML=`<div class="figs"><p><b>${S.asked}</b>questions asked in this demo</p><p><b>${pct}</b>answered from a page</p><p><b>${S.missed.length}</b>waiting for an answer</p></div><div class="cols"><div><h2>Questions Otis couldn't answer</h2><ul class="list">${S.missed.map(m=>`<li><form class="f" data-fix="${m.id}"><b>${esc(m.q)}</b><small class="mut">Asked by ${m.by==='staff'?'an employee':'a resident'}</small><label>Approved answer<textarea id="fx${m.id}" rows="2" maxlength="600" required>${m.id===1?'Yes, up to 6 hens on a lot of half an acre or more. Roosters aren\'t allowed. Register with the Board of Health first.':''}</textarea></label><button class="go">Approve and publish</button></form></li>`).join('')||'<li>Nothing waiting. Ask something unusual in the Resident view.</li>'}</ul></div>
+ <div><h2>Approved pages</h2><ul class="list">${S.pages.map(p=>`<li class="r"><span><b>${esc(p.t)}</b><br><small class="mut">${esc(p.d)}, ${p.staff?'employees only':'public'}</small></span><label class="sw"><input type="checkbox" id="pg-${p.id}" data-pg="${p.id}" aria-label="Use ${esc(p.t)}"${p.on?' checked':''}>Use</label></li>`).join('')}</ul><h2 style="margin-top:28px">Bookings</h2><ul class="list">${S.books.map(b=>`<li>${esc(b.dept)}, ${esc(b.day)} at ${b.time}. ${esc(b.how)}</li>`).join('')||'<li class="mut">None yet.</li>'}</ul></div></div>`}
+function show(v){S.view=v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('chatView').hidden=v==='admin';$('adminView').hidden=v!=='admin';v==='admin'?admin():chat()}
+function dlg(h){$('dc').innerHTML=h;$('dlg').open||$('dlg').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.v)show(d.v);else if(d.q)answer(d.q);
+ else if(d.src){const p=S.pages.find(p=>p.id===d.src);dlg(`<h2 id="dt">${esc(p.t)}</h2><p>${esc(p.x)}</p><p class="mut">${esc(p.d)}. Sample page for a made-up town.</p><button data-x>Close</button>`)}
+ else if('hand'in d){S.books.length&&$('book').querySelector('[data-again]')?.click();$('book').scrollIntoView({block:'center'});$('bd')?.focus()}
+ else if(d.t){slot=d.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===slot))}
+ else if('again'in d){const l=S.books;S.books=[];book();S.books=l}
+ else if('call'in d)dlg('<h2 id="dt">Video call preview</h2><div class="call"><div><b>FC</b>Town staff</div><div><b>You</b>Camera off</div></div><p class="mut">This is a picture of the idea. No camera, microphone or connection is used.</p><button class="go" data-x>Leave call</button>');
+ else if('x'in d)$('dlg').close()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='ask'){const q=$('q').value.trim();if(q){$('q').value='';answer(q)}}
+ else if(f.id==='bf'){S.books.push({dept:$('bd').value,how:$('bh').value,day:$('by').value,time:slot});book()}
+ else if(f.dataset.fix){const id=+f.dataset.fix,m=S.missed.find(m=>m.id===id),x=$('fx'+id).value.trim();if(!m||!x)return;const n=new Set(words(m.q)).size;S.pages.push({...P('a'+id,m.q,'Added by an admin',x,m.q,m.by==='staff'),need:Math.max(1,Math.ceil(n/2))});S.missed=S.missed.filter(y=>y!==m);admin()}});
+document.addEventListener('change',e=>{const p=S.pages.find(p=>p.id===e.target.dataset.pg);if(p)p.on=e.target.checked});
+const start=d=>{if(d&&d.pages)Object.assign(S,d);if(!S.log.resident.length&&!S.asked){answer('When is trash pickup after a holiday?')}show(S.view)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
